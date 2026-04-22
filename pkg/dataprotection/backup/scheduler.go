@@ -100,7 +100,7 @@ func (s *Scheduler) validate() error {
 				return err
 			}
 			if err := dputils.ValidateParameters(actionSet, sp.Parameters, true); err != nil {
-				return fmt.Errorf("fails to validate parameters of backupMethod %s: %v", sp.BackupMethod, err)
+				return fmt.Errorf("failed to validate parameters of backupMethod %s: %w", sp.BackupMethod, err)
 			}
 		}
 	}

@@ -287,7 +287,7 @@ func SetExpirationTime(backup *dpv1alpha1.Backup) error {
 
 	duration, err := backup.Spec.RetentionPeriod.ToDuration()
 	if err != nil {
-		return fmt.Errorf("failed to parse retention period %s, %v", backup.Spec.RetentionPeriod, err)
+		return fmt.Errorf("failed to parse retention period %s: %w", backup.Spec.RetentionPeriod, err)
 	}
 
 	// if duration is zero, the backup will be kept forever.

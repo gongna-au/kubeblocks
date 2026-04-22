@@ -62,7 +62,7 @@ func (m *manager) Bind(mgr ctrl.Manager) error {
 	for k, c := range m.caches {
 		if c != nil {
 			if err := mgr.Add(m.caches[k]); err != nil {
-				return fmt.Errorf("failed to bind cache to Manager: %s", err.Error())
+				return fmt.Errorf("failed to bind cache to Manager: %w", err)
 			}
 		}
 	}

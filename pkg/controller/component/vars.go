@@ -422,7 +422,7 @@ func resolveNativeObjectKey(ctx context.Context, cli client.Reader, synthesizedC
 		if apierrors.IsNotFound(err) && _optional() {
 			return nil, nil, nil
 		}
-		return nil, nil, fmt.Errorf("resolving vars from %s object %s error: %s", kind, objName, err.Error())
+		return nil, nil, fmt.Errorf("resolving vars from %s object %s: %w", kind, objName, err)
 	}
 
 	if v1, v2 := resolve(obj); v1 != nil || v2 != nil {
@@ -1426,7 +1426,7 @@ func resolveClusterObjectVars(kind string, objRef appsv1.ClusterObjectReference,
 
 	objs, err := resolveObjs()
 	if err != nil {
-		return nil, nil, fmt.Errorf("resolving vars from %s object %s error: %s", kind, objRef.Name, err.Error())
+		return nil, nil, fmt.Errorf("resolving vars from %s object %s: %w", kind, objRef.Name, err)
 	}
 	switch {
 	case objOptional() && isAllNil(objs):

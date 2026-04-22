@@ -185,7 +185,7 @@ func (r *LogCollectionReconciler) patchBackupStatus(reqCtx intctrlutil.RequestCt
 		}
 		errorLogs, err := r.collectErrorLogs(reqCtx, job)
 		if err != nil {
-			return fmt.Errorf("collect error logs failed: %s", err.Error())
+			return fmt.Errorf("collect error logs failed: %w", err)
 		}
 		if errorLogs == "" {
 			return nil
@@ -220,7 +220,7 @@ func (r *LogCollectionReconciler) patchRestoreStatus(reqCtx intctrlutil.RequestC
 			}
 			errorLogs, err := r.collectErrorLogs(reqCtx, job)
 			if err != nil {
-				return fmt.Errorf("collect error logs failed: %s", err.Error())
+				return fmt.Errorf("collect error logs failed: %w", err)
 			}
 			if errorLogs == "" {
 				return nil

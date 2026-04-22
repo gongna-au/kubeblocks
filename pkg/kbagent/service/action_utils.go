@@ -364,7 +364,7 @@ func grpcActionCallX(ctx context.Context, cancel context.CancelFunc,
 
 	methodDesc, err := getGRPCMethodDescriptor(ctx, conn, action.Service, action.Method)
 	if err != nil {
-		return fmt.Errorf("failed to get grpc method descriptor: %v", err)
+		return fmt.Errorf("failed to get grpc method descriptor: %w", err)
 	}
 
 	reqMsg := dynamicpb.NewMessage(methodDesc.Input())

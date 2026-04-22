@@ -127,7 +127,7 @@ func newClientNCache4Context(scheme *runtime.Scheme, kubeConfig, context string,
 
 	config, err := getConfigWithContext(kubeConfig, context)
 	if err != nil {
-		return nil, fmt.Errorf("unable to get kubeconfig for context %s: %s", context, err.Error())
+		return nil, fmt.Errorf("unable to get kubeconfig for context %s: %w", context, err)
 	}
 	if config.UserAgent == "" {
 		config.UserAgent = rest.DefaultKubernetesUserAgent()
@@ -177,11 +177,11 @@ func createClientNCache(scheme *runtime.Scheme, config *rest.Config, context str
 	}
 	cli, err := client.New(config, clientOpts)
 	if err != nil {
-		return nil, nil, fmt.Errorf("unable to create Client for context %s: %s", context, err.Error())
+		return nil, nil, fmt.Errorf("unable to create Client for context %s: %w", context, err)
 	}
 	cache, err := cache.New(config, cacheOptions(clientOpts))
 	if err != nil {
-		return nil, nil, fmt.Errorf("unable to create Cache for context %s: %s", context, err.Error())
+		return nil, nil, fmt.Errorf("unable to create Cache for context %s: %w", context, err)
 	}
 	return cli, cache, nil
 }
@@ -189,12 +189,12 @@ func createClientNCache(scheme *runtime.Scheme, config *rest.Config, context str
 func clientOptions(scheme *runtime.Scheme, ctx string, config *rest.Config) (client.Options, error) {
 	httpClient, err := rest.HTTPClientFor(config)
 	if err != nil {
-		return client.Options{}, fmt.Errorf("unable to create HTTP client for context %s: %s", ctx, err.Error())
+		return client.Options{}, fmt.Errorf("unable to create HTTP client for context %s: %w", ctx, err)
 	}
 
 	mapper, err := apiutil.NewDynamicRESTMapper(config, httpClient)
 	if err != nil {
-		return client.Options{}, fmt.Errorf("failed to get API Group-Resources for context %s: %s", ctx, err.Error())
+		return client.Options{}, fmt.Errorf("failed to get API Group-Resources for context %s: %w", ctx, err)
 	}
 
 	return client.Options{

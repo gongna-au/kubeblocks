@@ -204,7 +204,7 @@ func getPod(reqCtx intctrlutil.RequestCtx, cli client.Client, podName, namespace
 		if apierrors.IsNotFound(err) {
 			return nil, intctrlutil.NewFatalError(err.Error())
 		}
-		return nil, fmt.Errorf("get pod %s/%s failed, err: %s", namespace, podName, err.Error())
+		return nil, fmt.Errorf("get pod %s/%s failed: %w", namespace, podName, err)
 	}
 	return pod, nil
 }

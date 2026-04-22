@@ -120,7 +120,7 @@ func (r *templateRenderWrapper) setTemplateName(templateName string) {
 }
 
 func (r *templateRenderWrapper) formatError(file string, err error) error {
-	return fmt.Errorf("failed to render configuration template[cm:%s][key:%s], error: [%v]", r.templateName, file, err)
+	return fmt.Errorf("failed to render configuration template[cm:%s][key:%s]: %w", r.templateName, file, err)
 }
 
 func (r *templateRenderWrapper) render(configs map[string]string) (map[string]string, error) {

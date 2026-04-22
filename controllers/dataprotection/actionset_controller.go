@@ -129,12 +129,12 @@ func (r *ActionSetReconciler) validate(actionset *dpv1alpha1.ActionSet) error {
 	// validate withParameters
 	if actionset.Spec.Backup != nil {
 		if err := validateWithParameters(actionset.Spec.Backup.WithParameters); err != nil {
-			return fmt.Errorf("fails to validate backup withParameters: %v", err)
+			return fmt.Errorf("failed to validate backup withParameters: %w", err)
 		}
 	}
 	if actionset.Spec.Restore != nil {
 		if err := validateWithParameters(actionset.Spec.Restore.WithParameters); err != nil {
-			return fmt.Errorf("fails to validate restore withParameters: %v", err)
+			return fmt.Errorf("failed to validate restore withParameters: %w", err)
 		}
 	}
 	return nil

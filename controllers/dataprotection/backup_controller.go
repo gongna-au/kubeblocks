@@ -422,7 +422,7 @@ func (r *BackupReconciler) prepareBackupRequest(
 		}
 		// validate parameters
 		if err := dputils.ValidateParameters(actionSet, backup.Spec.Parameters, true); err != nil {
-			return nil, fmt.Errorf("fails to validate parameters with actionset %s: %v", actionSet.Name, err)
+			return nil, fmt.Errorf("failed to validate parameters with actionset %s: %w", actionSet.Name, err)
 		}
 		request.ActionSet = actionSet
 	}
@@ -648,7 +648,7 @@ func (r *BackupReconciler) handleRunningPhase(
 		request.Status.Duration = nil
 		err = dpbackup.SetExpirationTime(request.Backup)
 		if err != nil {
-			return r.updateStatusIfFailed(reqCtx, backup, request.Backup, fmt.Errorf("failed to set expiration time, %v", err))
+			return r.updateStatusIfFailed(reqCtx, backup, request.Backup, fmt.Errorf("failed to set expiration time: %w", err))
 		}
 		// update status
 		if err = r.Client.Status().Patch(reqCtx.Ctx, request.Backup, client.MergeFrom(backup)); err != nil {
@@ -670,7 +670,7 @@ func (r *BackupReconciler) handleRunningPhase(
 	}
 	err = dpbackup.SetExpirationTime(request.Backup)
 	if err != nil {
-		return r.updateStatusIfFailed(reqCtx, backup, request.Backup, fmt.Errorf("failed to set expiration time, %v", err))
+		return r.updateStatusIfFailed(reqCtx, backup, request.Backup, fmt.Errorf("failed to set expiration time: %w", err))
 	}
 	r.Recorder.Event(backup, corev1.EventTypeNormal, "CreatedBackup", "Completed backup")
 	if err = r.Client.Status().Patch(reqCtx.Ctx, request.Backup, client.MergeFrom(backup)); err != nil {
